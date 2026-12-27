@@ -8,3 +8,6 @@ results/predictions/
 
 # API keys
 .env
+
+# Cache
+__pycache__
