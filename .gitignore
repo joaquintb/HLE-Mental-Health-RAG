@@ -1,0 +1,10 @@
+# Datasets and embeddings
+data/
+*.npy
+*.npz
+
+# Experiment outputs
+results/predictions/
+
+# API keys
+.env
