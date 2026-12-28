@@ -6,6 +6,13 @@ data/
 # Experiment outputs
 results/predictions/
 
+# Keep per-question LLM answers and reasoning local.
+results/generation/dev/*.csv
+results/generation/test/*.csv
+!results/generation/dev/summary.csv
+!results/generation/dev/k_selection.csv
+!results/generation/test/summary.csv
+
 # API keys
 .env
 
