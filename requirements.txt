@@ -1,0 +1,21 @@
+# Python 3.11
+
+# Notebooks and analysis
+jupyterlab==4.7.0
+ipykernel==7.4.0
+ipython==9.19.1
+Jinja2==3.1.6
+numpy==2.4.6
+pandas==3.1.2
+matplotlib==3.11.2
+
+# Retrieval and embeddings
+bm25s==0.3.17
+PyStemmer==3.2.1
+sentence-transformers==6.3.0
+transformers==5.27.1
+torch==2.16.0
+
+# Generation
+groq==1.7.0
+python-dotenv==1.2.5
