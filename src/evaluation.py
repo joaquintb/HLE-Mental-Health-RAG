@@ -87,12 +87,14 @@ def compute_metrics(data, group=None):
     )
 
 
-def paired_bootstrap(data):
-    """Estimate paired Recall@5 differences and 95% percentile CIs in percentage points."""
+def paired_bootstrap(data, k=5):
+    """Estimate paired Recall@k differences and 95% percentile CIs in percentage points."""
     # Align by QID before subtracting. Questions sharing a PMID remain separate.
-    hits = data.pivot(index="qid", columns=["retriever", "corpus"], values="recall_at_5")
+    hits = data.pivot(index="qid", columns=["retriever", "corpus"], values=f"recall_at_{k}")
+
     if not hits.isin([0, 1]).all().all():
-        raise ValueError("Recall@5 must be a binary hit for each question and condition.")
+        raise ValueError(f"Recall@{k} must be a binary hit for each question and condition.")
+
     hits = hits.sort_index().astype(float)
     bm, mini = hits["bm25"], hits["minilm"]
     bm_change = bm.large - bm.small
@@ -105,6 +107,7 @@ def paired_bootstrap(data):
     contrasts["Large - Small (BM25)"] = bm_change
     contrasts["Large - Small (MiniLM)"] = mini_change
     contrasts["(Large - Small) MiniLM - (Large - Small) BM25"] = mini_change - bm_change
+
     return _paired_intervals(contrasts)
 
 
@@ -113,7 +116,8 @@ def evaluate_retrieval(results: pd.DataFrame, questions: pd.DataFrame) -> dict:
     data = _prepare_results(results, questions)
     return {
         "overall": compute_metrics(data),
-        "recall_at_5_differences": paired_bootstrap(data),
+        "recall_at_3_differences": paired_bootstrap(data, k=3),
+        "recall_at_5_differences": paired_bootstrap(data, k=5),
         "by_topic": compute_metrics(data, "topic"),
         "by_type": compute_metrics(data, "type"),
     }
