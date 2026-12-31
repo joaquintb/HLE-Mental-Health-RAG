@@ -2,6 +2,8 @@
 
 *Joaquín Torres Bravo · Human Language Engineering · UPC*
 
+[Project Report](docs/report.pdf)
+
 Does access to scientific abstracts help an LLM answer mental health questions? What happens when it has to find the right article in a larger collection?
 
 This project evaluates retrieval-augmented generation (RAG) on [MHQA-Gold](https://huggingface.co/datasets/jastorj/MentQA). Each multiple-choice question has a reference answer and a source article. This lets us measure both **whether the retriever finds the source** and **whether the LLM answers correctly**.
